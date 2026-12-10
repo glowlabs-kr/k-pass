@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>K-Pass — Book Seoul without a Korean number</title>
+<meta name="description" content="Seoul bookings for travellers without a Korean phone number. Pick a spot and a concierge calls the shop in Korean to hold your slot — no PASS, no i-PIN, no account. Free beta web app.">
+<meta name="application-name" content="K-Pass">
+<meta name="theme-color" content="#F6F0E2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1119" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="K-Pass">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="K-Pass">
+<meta property="og:title" content="K-Pass — Book Seoul without a Korean number">
+<meta property="og:description" content="Pick a spot; a concierge calls the shop in Korean and holds your slot. No Korean phone, no PASS verification, no account.">
+<meta property="og:url" content="https://glowlabs-kr.github.io/k-pass/">
+<meta property="og:image" content="https://glowlabs-kr.github.io/k-pass/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="K-Pass boarding pass ticket on a navy background">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="K-Pass — Book Seoul without a Korean number">
+<meta name="twitter:description" content="Seoul bookings without a Korean phone number: a concierge calls the shop and holds your slot.">
+<meta name="twitter:image" content="https://glowlabs-kr.github.io/k-pass/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --paper:#F6F0E2; --paper-2:#FFFCF3; --paper-3:#F1E9D7;
+  --ink:#111A26; --ink-soft:#4C5666; --muted:#8A8674;
+  --line:rgba(17,26,38,.13); --line-strong:rgba(17,26,38,.3);
+  --gold:#A87C33; --gold-soft:#EADFC4; --navy:#101C2C; --cream:#F4EBD6;
+  --ln2:#00A84D; --ln3:#E8761B; --ln4:#0093C8;
+  --ok:#1B6E4A; --warn:#A86A1F; --bad:#9A3A35;
+  --dots:rgba(17,26,38,.055);
+  --sh:0 18px 36px -26px rgba(17,26,38,.5), 0 1px 2px rgba(17,26,38,.05);
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0B1119; --paper-2:#131C26; --paper-3:#18222E;
+    --ink:#F0E7D4; --ink-soft:#BCB9AD; --muted:#8D8A7B;
+    --line:rgba(240,231,212,.15); --line-strong:rgba(240,231,212,.32);
+    --gold:#D3A863; --gold-soft:#3A3324; --navy:#0E1723; --cream:#EFE4CC;
+    --ln2:#3FCF86; --ln3:#F5975A; --ln4:#5CC6EC;
+    --ok:#63C79A; --warn:#E0AC63; --bad:#E38880;
+    --dots:rgba(240,231,212,.055);
+    --sh:0 18px 36px -26px rgba(0,0,0,.85), 0 1px 2px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:var(--paper); color:var(--ink);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  background-image:radial-gradient(circle at 1px 1px, var(--dots) 1px, transparent 0);
+  background-size:5px 5px;
+  min-height:100vh;
+}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.serif{font-family:"Bodoni Moda",Didot,Georgia,serif}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+@media (min-width:860px){
+  html[data-wide] .wrap{max-width:1000px;padding:0 32px}
+}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hidden{display:none !important}
+
+/* ---------------- top bar ---------------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  padding:calc(env(safe-area-inset-top) + 12px) 0 8px;
+  background:linear-gradient(var(--paper) 62%,rgba(0,0,0,0));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.topbar .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.glyph{
+  width:36px;height:36px;border-radius:11px;flex:0 0 auto;
+  background:var(--navy);color:var(--cream);display:grid;place-items:center;
+  box-shadow:inset 0 0 0 1px rgba(244,235,214,.22);
+}
+.brand h1{font-family:"Bodoni Moda",Didot,Georgia,serif;font-size:19px;font-weight:600;letter-spacing:.2em;line-height:1}
+.brand .sub{font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.2em;color:var(--muted);margin-top:5px;white-space:nowrap}
+
+/* ---------------- hero pass ---------------- */
+.hero{
+  position:relative;overflow:hidden;border-radius:20px;margin:6px 0 18px;
+  padding:18px 18px 16px;color:var(--cream);
+  background:
+    radial-gradient(120% 130% at 88% 10%, #2A4058 0%, rgba(42,64,88,0) 55%),
+    radial-gradient(90% 120% at 6% 96%, #1E3247 0%, rgba(30,50,71,0) 60%),
+    linear-gradient(145deg,#16273B 0%,#0E1A28 60%,#122033 100%);
+  box-shadow:0 22px 44px -30px rgba(10,20,32,.9), inset 0 0 0 1px rgba(244,235,214,.14);
+  isolation:isolate;
+}
+.hero:before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background-image:
+    repeating-linear-gradient(115deg, rgba(244,235,214,.055) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(65deg, rgba(244,235,214,.04) 0 1px, transparent 1px 14px);
+}
+.hero .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hero .stampmark{
+  border:1px solid rgba(244,235,214,.35);border-radius:6px;padding:5px 8px;
+  font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.18em;color:#E9D9B3;
+  white-space:nowrap;transform:rotate(-3deg);
+}
+.hero h2{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;font-size:27px;line-height:1.08;letter-spacing:.01em;margin-top:14px}
+.hero h2 em{font-style:italic;color:#EFD9A9}
+.hero .ko{font-size:12px;color:rgba(244,235,214,.7);margin-top:7px;line-height:1.5}
+.hero .facts{display:flex;gap:18px;margin-top:16px;padding-top:13px;border-top:1px solid rgba(244,235,214,.18)}
+.hero .fact b{display:block;font-family:"JetBrains Mono",monospace;font-size:16px;color:#F6EBD2;letter-spacing:.02em}
+.hero .fact span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,235,214,.55);font-family:"JetBrains Mono",monospace}
+.hero .flight{position:absolute;right:-6px;bottom:-4px;width:150px;opacity:.5;pointer-events:none}
+
+/* ---------------- category tabs ---------------- */
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 12px;min-width:0}
+.cats::-webkit-scrollbar{display:none}
+.cat{
+  flex:0 0 auto;display:flex;align-items:center;gap:7px;
+  border:1px solid var(--line);border-radius:999px;padding:9px 13px;
+  background:var(--paper-2);font-size:12px;color:var(--ink-soft);white-space:nowrap;
+}
+.cat i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.cat em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--muted);letter-spacing:.04em}
+.cat.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cat.on em{color:color-mix(in srgb,var(--paper) 62%,transparent)}
+
+/* ---------------- tickets ---------------- */
+.sec-label{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.sec-label .count{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted);letter-spacing:.1em}
+.spots{display:grid;gap:12px}
+@media (min-width:860px){
+  html[data-wide] .spots{grid-template-columns:1fr 1fr;gap:14px}
+}
+.ticket{
+  position:relative;background:var(--paper-2);border:1px solid var(--line);
+  border-left:3px solid var(--ln);border-radius:14px;overflow:hidden;box-shadow:var(--sh);
+  transition:transform .12s ease;
+}
+.ticket:active{transform:scale(.995)}
+.t-body{padding:13px 14px 11px}
+.t-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.t-name{font-family:"Bodoni Moda",Didot,Georgia,serif;font-size:16.5px;line-height:1.15;font-weight:600;letter-spacing:.005em}
+.t-ko{font-size:10.5px;color:var(--muted);margin-top:4px;letter-spacing:.01em}
+.station{
+  flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ln);border:1px solid var(--ln);border-radius:5px;
+  padding:4px 6px;white-space:nowrap;opacity:.95;max-width:44%;overflow:hidden;text-overflow:ellipsis;
+}
+.t-course{font-size:12px;line-height:1.55;color:var(--ink-soft);margin-top:9px}
+.t-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.chip{
+  font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.05em;color:var(--muted);
+  border:1px solid var(--line);border-radius:4px;padding:3.5px 6px;white-space:nowrap;
+}
+.chip.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.t-stub{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+  padding:9px 14px 11px;border-top:1px dashed var(--line-strong);position:relative;
+  background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.015));
+}
+@media (prefers-color-scheme:dark){.t-stub{background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.02))}}
+.t-stub:before,.t-stub:after{
+  content:"";position:absolute;top:-7px;width:13px;height:13px;border-radius:50%;
+  background:var(--paper);border:1px solid var(--line);
+}
+.t-stub:before{left:-8px}
+.t-stub:after{right:-8px}
+.price{font-family:"JetBrains Mono",monospace;font-size:14px;letter-spacing:-.01em}
+.price s{display:block;font-size:9.5px;color:var(--muted);text-decoration:none;margin-top:2px;letter-spacing:.02em}
+.fee{font-size:9px;letter-spacing:.06em;color:var(--muted);text-align:right;line-height:1.6;font-family:"JetBrains Mono",monospace}
+.fee b{color:var(--gold);font-weight:500}
+
+/* ---------------- how it works ---------------- */
+.how{margin:20px 0 8px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2);padding:15px 16px}
+.how h3{font-family:"Bodoni Moda",serif;font-size:14px;font-weight:600;letter-spacing:.04em}
+.steps3{display:grid;gap:11px;margin-top:12px}
+.step3{display:flex;gap:11px;align-items:flex-start}
+.step3 .n{
+  flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--gold);color:var(--gold);font-family:"JetBrains Mono",monospace;font-size:9.5px;
+}
+.step3 p{font-size:11.5px;line-height:1.55;color:var(--ink-soft)}
+.step3 p b{color:var(--ink);font-weight:600}
+.promptlink{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:14px 0 4px;padding:13px 15px;border:1px dashed var(--line-strong);border-radius:14px;
+  text-decoration:none;font-size:12px;color:var(--ink-soft);background:linear-gradient(120deg,var(--gold-soft),transparent 70%);
+}
+.promptlink span.k{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--gold)}
+.footnote{margin:12px 0 0;font-size:10px;line-height:1.65;color:var(--muted)}
+.footnote b{color:var(--ink-soft);font-weight:600}
+
+@media (min-width:860px){
+  html[data-wide] .tabbar .in{max-width:440px}
+}
+
+/* ---------------- my pass ---------------- */
+.balance{
+  position:relative;overflow:hidden;border-radius:18px;padding:16px 17px;color:var(--cream);
+  background:linear-gradient(135deg,#16324A,#0F1D2B 70%);box-shadow:var(--sh);
+  border:1px solid rgba(244,235,214,.16);
+}
+.balance .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.balance h2{font-family:"Bodoni Moda",serif;font-size:16px;letter-spacing:.12em;font-weight:600}
+.balance .nums{display:flex;gap:20px;margin-top:15px}
+.balance .num b{display:block;font-family:"JetBrains Mono",monospace;font-size:18px;color:#F6EBD2}
+.balance .num span{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:rgba(244,235,214,.6);font-family:"JetBrains Mono",monospace}
+.balance .active-pass{
+  margin-top:13px;padding-top:11px;border-top:1px solid rgba(244,235,214,.18);
+  font-size:10.5px;color:#EFD9A9;display:flex;gap:8px;align-items:center;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:#7FE0A8;box-shadow:0 0 0 3px rgba(127,224,168,.18);flex:0 0 auto}
+.empty{
+  text-align:center;padding:38px 20px;border:1px dashed var(--line-strong);border-radius:16px;margin-top:14px;
+}
+.empty svg{opacity:.55;margin-bottom:12px}
+.empty h3{font-family:"Bodoni Moda",serif;font-size:16px;font-weight:600}
+.empty p{font-size:12px;color:var(--ink-soft);line-height:1.6;margin-top:7px}
+.bookrow{
+  display:flex;gap:11px;align-items:stretch;background:var(--paper-2);border:1px solid var(--line);
+  border-radius:14px;padding:12px 13px;margin-top:10px;box-shadow:var(--sh);cursor:pointer;
+}
+.bookrow:active{transform:scale(.995)}
+.bookrow .rail{width:3px;border-radius:2px;background:var(--ln);flex:0 0 auto}
+.bookrow .mid{flex:1 1 auto;min-width:0}
+.bookrow .ref{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.1em;color:var(--muted)}
+.bookrow h4{font-size:13.5px;font-weight:600;margin-top:4px;line-height:1.3}
+.bookrow .when{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-soft);margin-top:5px}
+.pill{
+  align-self:flex-start;flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-size:8.5px;
+  letter-spacing:.1em;padding:4px 7px;border-radius:4px;border:1px solid;white-space:nowrap;
+}
+.pill.checking{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent);background:color-mix(in srgb,var(--warn) 10%,transparent)}
+.pill.confirmed{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.pill.canceled{color:var(--muted);border-color:var(--line-strong)}
+
+/* ---------------- bottom tabs ---------------- */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  padding:7px 12px calc(env(safe-area-inset-bottom) + 7px);
+  background:var(--paper);
+  background:color-mix(in srgb,var(--paper) 97%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+}
+.tabbar .in{max-width:520px;margin:0 auto;display:flex;gap:6px}
+.tab{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 5px;border-radius:11px;
+  font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+}
+.tab.on{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.tab .d{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.35}
+.tab.on .d{background:var(--gold);opacity:1}
+
+/* ---------------- sheet ---------------- */
+.sheetwrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.scrim{position:absolute;inset:0;background:rgba(8,14,22,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fade .2s ease}
+.sheet{
+  position:relative;width:100%;max-width:560px;max-height:93vh;overflow-y:auto;
+  background:var(--paper-2);border-radius:22px 22px 0 0;
+  padding:8px 18px calc(env(safe-area-inset-bottom) + 22px);
+  box-shadow:0 -20px 60px -30px rgba(0,0,0,.6);animation:up .28s cubic-bezier(.2,.8,.25,1);
+  border-top:1px solid var(--line);
+}
+@media (min-width:860px){
+  html[data-wide] .sheetwrap{align-items:center}
+  html[data-wide] .sheet{border-radius:22px;max-height:88vh;margin-bottom:0}
+}
+@keyframes up{from{transform:translateY(22px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.grab{width:38px;height:4px;border-radius:99px;background:var(--line-strong);margin:2px auto 12px}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sheet-head h2{font-family:"Bodoni Moda",serif;font-size:21px;line-height:1.15;font-weight:600;letter-spacing:.01em}
+.sheet-head .ko{font-size:11px;color:var(--muted);margin-top:4px}
+.xbtn{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-soft);flex:0 0 auto}
+.sheetbody{margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.kv{border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:color-mix(in srgb,var(--ink) 2%,transparent)}
+.kv span{display:block;font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kv b{display:block;font-size:12px;margin-top:4px;font-weight:600;line-height:1.35}
+.prose{font-size:12.5px;line-height:1.65;color:var(--ink-soft);margin-top:13px}
+.blocked{
+  margin-top:12px;border-left:2px solid var(--warn);padding:2px 0 2px 11px;
+  font-size:11.5px;line-height:1.6;color:var(--ink-soft);
+}
+.blocked b{color:var(--warn);font-weight:600;display:block;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.cta{
+  display:block;width:100%;margin-top:16px;padding:14px;border-radius:13px;
+  background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;letter-spacing:.02em;
+  text-align:center;box-shadow:0 12px 24px -18px rgba(0,0,0,.8);
+}
+.cta:disabled{opacity:.4}
+@media (prefers-color-scheme:dark){.cta:disabled{background:var(--paper-3);color:var(--muted);opacity:1;box-shadow:none}}
+.cta.ghost{background:none;color:var(--ink);border:1px solid var(--line-strong);box-shadow:none;font-weight:500}
+@media (prefers-color-scheme:dark){.cta{background:var(--gold);color:#160F04}}
+.cta small{display:block;font-weight:400;font-size:10px;opacity:.65;margin-top:3px;font-family:"JetBrains Mono",monospace;letter-spacing:.05em}
+
+/* booking flow */
+.progress{display:flex;align-items:center;gap:6px;margin:14px 0 4px}
+.progress .seg{height:2px;flex:1;background:var(--line);border-radius:2px;overflow:hidden}
+.progress .seg i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.progress .seg.done i{width:100%}
+.progress .lab{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.14em;color:var(--muted);white-space:nowrap}
+.fieldlabel{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px;display:flex;justify-content:space-between}
+.dates{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:3px;min-width:0}
+.dates::-webkit-scrollbar{display:none}
+.date{
+  flex:0 0 auto;width:56px;padding:9px 4px 8px;border:1px solid var(--line);border-radius:10px;
+  text-align:center;background:var(--paper-2);
+}
+.date .w{font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.date .d{font-family:"JetBrains Mono",monospace;font-size:15px;margin-top:3px}
+.date.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.date.on .w{color:rgba(246,240,226,.6)}
+@media (prefers-color-scheme:dark){.date.on{background:var(--gold);color:#160F04;border-color:var(--gold)}.date.on .w{color:rgba(22,15,4,.55)}}
+.slots{display:flex;flex-wrap:wrap;gap:7px}
+.slot{
+  font-family:"JetBrains Mono",monospace;font-size:11.5px;padding:8px 11px;border:1px solid var(--line);
+  border-radius:9px;background:var(--paper-2);color:var(--ink-soft);
+}
+.slot.on{background:color-mix(in srgb,var(--gold) 16%,transparent);border-color:var(--gold);color:var(--ink)}
+.stepper{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:11px;padding:6px 8px;width:max-content}
+.stepper button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-size:15px;color:var(--ink-soft)}
+.stepper b{font-family:"JetBrains Mono",monospace;font-size:15px;min-width:16px;text-align:center}
+.inputfield{
+  width:100%;border:1px solid var(--line);border-radius:11px;background:var(--paper-2);
+  padding:11px 12px;font-size:13px;outline:none;
+}
+.inputfield:focus{border-color:var(--gold)}
+.former{font-size:11px;color:var(--bad);line-height:1.5;margin-top:8px;min-height:0}
+.former:empty{display:none}
+textarea.inputfield{min-height:66px;resize:vertical;line-height:1.55;font-size:12.5px}
+.notecount{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--muted)}
+.pickchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.pick{font-size:11px;padding:6px 9px;border:1px solid var(--line);border-radius:99px;color:var(--ink-soft);background:var(--paper-2)}
+.pick.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media (prefers-color-scheme:dark){.pick.on{background:var(--gold);color:#160F04;border-color:var(--gold)}}
+.paycard{
+  display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+  border:1px solid var(--line);border-radius:13px;padding:13px;background:var(--paper-2);margin-bottom:9px;
+}
+.paycard.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.paycard .radio{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line-strong);flex:0 0 auto;margin-top:2px;display:grid;place-items:center}
+.paycard.on .radio{border-color:var(--gold)}
+.paycard.on .radio:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.paycard h4{font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.paycard h4 span{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--gold);white-space:nowrap}
+.paycard p{font-size:11px;line-height:1.55;color:var(--ink-soft);margin-top:4px}
+.summary{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:4px;background:var(--paper-3)}
+.sumrow{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--ink-soft);padding:4px 0}
+.sumrow b{color:var(--ink);font-weight:500;font-family:"JetBrains Mono",monospace;font-size:11.5px}
+.sumrow.total{border-top:1px dashed var(--line-strong);margin-top:5px;padding-top:8px;font-size:12.5px;color:var(--ink)}
+.sumrow.total b{font-size:14px}
+.demo-note{font-size:10px;line-height:1.55;color:var(--muted);margin-top:9px;text-align:center}
+
+/* done / pass ticket */
+.done-head{text-align:center;margin-top:6px}
+.done-head .tick{
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--ok);color:var(--ok);
+  display:grid;place-items:center;margin:0 auto 10px;
+}
+.done-head h2{font-family:"Bodoni Moda",serif;font-size:20px;font-weight:600}
+.done-head p{font-size:11.5px;color:var(--ink-soft);margin-top:6px;line-height:1.55}
+.passticket{
+  position:relative;margin-top:16px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(150deg,#16324A,#0F1D2B);color:var(--cream);
+  border:1px solid rgba(244,235,214,.2);box-shadow:var(--sh);
+}
+.passticket .pt-top,.passticket .pt-mid,.passticket .pt-bottom{position:relative;z-index:1}
+.passticket .pt-top{padding:15px 16px 12px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.passticket .pt-top h3{font-family:"Bodoni Moda",serif;font-size:15px;letter-spacing:.12em;font-weight:600}
+.passticket .pt-top .ko{font-size:10px;color:rgba(244,235,214,.6);margin-top:4px;line-height:1.4}
+.passticket .ref{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:#F0D9A6;white-space:nowrap}
+.pt-mid{padding:0 16px 13px;display:flex;gap:14px;align-items:center}
+.pt-qr{background:#F6EFDF;border-radius:8px;padding:6px;flex:0 0 auto}
+.pt-qr svg{display:block}
+.pt-info{flex:1 1 auto;min-width:0}
+.pt-info .spot{font-size:12.5px;line-height:1.35}
+.pt-info .when{font-family:"JetBrains Mono",monospace;font-size:11px;color:#EFD9A9;margin-top:6px;letter-spacing:.02em}
+.pt-info .party{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:rgba(244,235,214,.6);margin-top:4px;letter-spacing:.08em;text-transform:uppercase}
+.pt-bottom{
+  border-top:1px dashed rgba(244,235,214,.3);padding:10px 16px 12px;
+  display:flex;justify-content:space-between;gap:10px;font-family:"JetBrains Mono",monospace;font-size:9px;
+  letter-spacing:.1em;text-transform:uppercase;color:rgba(244,235,214,.6);
+}
+.stamp{
+  position:absolute;right:-14px;top:-18px;width:146px;height:146px;color:#7FE0A8;opacity:.16;
+  transform:rotate(-14deg);pointer-events:none;z-index:0;
+}
+.detailrow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11.5px}
+.detailrow span{color:var(--muted)}
+.detailrow b{font-weight:500;text-align:right;max-width:62%}
+.demo-actions{display:flex;gap:8px;margin-top:12px}
+.demo-actions button{flex:1;padding:11px;border-radius:11px;border:1px dashed var(--line-strong);font-size:11px;color:var(--ink-soft)}
+.cancelbox{border:1px solid color-mix(in srgb,var(--bad) 40%,transparent);background:color-mix(in srgb,var(--bad) 7%,transparent);border-radius:12px;padding:12px;margin-top:12px}
+.cancelbox p{font-size:11.5px;line-height:1.55;color:var(--ink-soft)}
+.cancelbox .btns{display:flex;gap:8px;margin-top:10px}
+.cancelbox button{flex:1;padding:9px;border-radius:9px;font-size:11.5px;border:1px solid var(--line-strong)}
+.cancelbox button.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+
+/* ---------------- public web additions ---------------- */
+.site-foot{margin:22px 0 0;padding:15px 2px 4px;border-top:1px solid var(--line);text-align:center}
+.foot-note{font-size:10.5px;line-height:1.7;color:var(--muted)}
+.foot-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:10px;font-size:11px;color:var(--muted)}
+.foot-links button{background:none;border:0;padding:2px;font:inherit;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.foot-links button:active{color:var(--gold)}
+.foot-links span{opacity:.45}
+.foot-meta{margin-top:9px;font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.18em;color:var(--muted)}
+.soon{display:inline-block;margin-left:2px;font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.1em;border:1px solid var(--line-strong);border-radius:999px;padding:2px 7px;color:var(--muted);white-space:nowrap;vertical-align:1px}
+.legal-body{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--ink-soft)}
+.legal-body h4{margin:15px 0 5px;font-size:12px;font-weight:600;color:var(--ink)}
+.legal-body h4:first-child{margin-top:0}
+.legal-body p{margin:0 0 9px}
+.legal-body ul{margin:0 0 10px;padding-left:17px}
+.legal-body li{margin:0 0 4px}
+.legal-body b{color:var(--ink);font-weight:600}
+.legal-body .meta{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line-strong);font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.06em;color:var(--muted);line-height:1.9}
+.install{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;width:calc(100% - 24px);max-width:460px;display:flex;align-items:center;gap:10px;background:var(--navy);color:var(--cream);border:1px solid rgba(244,235,214,.18);border-radius:13px;padding:10px 10px 10px 12px;box-shadow:0 18px 44px -24px rgba(0,0,0,.8);animation:install-in .3s cubic-bezier(.2,.8,.25,1)}
+@keyframes install-in{from{transform:translate(-50%,18px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.install[hidden]{display:none}
+.install .ico{flex:none;width:30px;height:30px;border-radius:7px;overflow:hidden;box-shadow:0 0 0 1px rgba(244,235,214,.22)}
+.install .ico img{display:block;width:100%;height:100%}
+.install .txt{flex:1;min-width:0}
+.install b{display:block;font-size:12.5px;line-height:1.35;font-weight:600;color:var(--cream)}
+.install .txt span{display:block;font-size:10.5px;line-height:1.45;opacity:.7;margin-top:2px}
+.install .act{flex:none;border:1px solid rgba(244,235,214,.35);border-radius:8px;padding:7px 11px;font-size:11.5px;font-weight:600;color:inherit;background:transparent;white-space:nowrap;cursor:pointer}
+.install .act[hidden]{display:none}
+.install .x{flex:none;align-self:flex-start;background:none;border:0;color:inherit;opacity:.5;font-size:17px;line-height:1;padding:1px 2px;cursor:pointer}
+.install .x:active{opacity:1}
+@media (max-width:370px){.install .act{display:none}}
+
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="row">
+      <div class="brand">
+        <div class="glyph" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.5 3.2 13 8.6l6.4 1.4c.8.2 1.2 1 1 1.7-.2.7-.9 1.1-1.6 1l-6.4-1.3-3.3 4.7 2.2 1.9-1.2 1.5-3.6-1.5-2.4 1L3 18.4l2.2-.6-1.3-3.5 1.6-.9 2 2.1 3.5-4.6-5.3-3.3c-.6-.4-.7-1.2-.3-1.8.4-.6 1.2-.7 1.8-.4l5.3 3.2"/>
+          </svg>
+        </div>
+        <div>
+          <h1>K-PASS</h1>
+          <div class="sub">SEOUL · NO KOREAN NUMBER</div>
+        </div>
+      </div>
+      <span class="stampmark" style="border:1px solid var(--line-strong);border-radius:6px;padding:5px 8px;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.16em;color:var(--muted);transform:none">BETA</span>
+    </div>
+  </header>
+
+  <!-- ================= EXPLORE ================= -->
+  <main id="view-explore">
+    <section class="hero">
+      <div class="top">
+        <div class="stampmark">SEOUL PASS · 2026</div>
+        <div class="stampmark" style="transform:rotate(2deg)">NO ID · NO PASS APP</div>
+      </div>
+      <h2>Book Seoul<br>without a <em>Korean number.</em></h2>
+      <p class="ko">한국 번호·본인인증 없이, 컨시어지가 대신 예약해 드립니다.<br>Every request is placed by hand — shop by shop.</p>
+      <div class="facts">
+        <div class="fact"><b>08</b><span>Curated spots</span></div>
+        <div class="fact"><b>$15</b><span>Per request</span></div>
+        <div class="fact"><b>7-day</b><span>$29 pass</span></div>
+      </div>
+      <svg class="flight" viewBox="0 0 200 120" fill="none" stroke="#EFD9A9" stroke-width="1">
+        <path d="M-10 108C30 96 52 46 96 40c34-5 52 12 70-14" stroke-dasharray="4 5" opacity=".55"/>
+        <circle cx="96" cy="40" r="3" fill="#EFD9A9" stroke="none"/>
+        <path d="M166 26l14-8-6 15 4 3-8 1-3 8-3-8-8-1 4-3z" fill="#EFD9A9" stroke="none" opacity=".7"/>
+      </svg>
+    </section>
+
+    <div class="cats" id="cats"></div>
+
+    <div class="sec-label">
+      <span class="eyebrow">Curated · 검증된 스팟</span>
+      <span class="count" id="spotCount"></span>
+    </div>
+    <div class="spots" id="spots"></div>
+
+    <section class="how">
+      <h3>How a no-auth booking works</h3>
+      <div class="steps3">
+        <div class="step3"><div class="n">1</div><p><b>Pick a spot & slot.</b> No account, no Korean phone, no PASS / i-PIN verification.</p></div>
+        <div class="step3"><div class="n">2</div><p><b>The concierge calls the shop</b> in Korean and holds the time — usually within 2 hours (KST).</p></div>
+        <div class="step3"><div class="n">3</div><p><b>Show your pass at the door.</b> Booking number, date and party size, in English and Korean.</p></div>
+      </div>
+    </section>
+
+    <a class="promptlink" href="mailto:concierge@example.com?subject=K-Pass%20%E2%80%94%20spot%20request&amp;body=Hi%2C%20please%20add%20this%20spot%20to%20K-Pass%3A%0A%0AArea%3A%20%0AType%20of%20place%3A%20%0ALink%3A%20%0A">
+      <span>Want a spot that isn't here? Ask us to add it.</span>
+      <span class="k">Request a spot →</span>
+    </a>
+    <p class="footnote"><b>Prices</b> were checked in Nov 2026 from each shop's own listing or booking page; the final quote is confirmed by the concierge before you pay. <b>Prototype:</b> no real booking or payment is made from this screen.</p>
+  </main>
+
+  <!-- ================= MY PASS ================= -->
+  <main id="view-pass" class="hidden">
+    <section class="balance" id="balanceCard"></section>
+    <div class="sec-label" style="margin-top:18px">
+      <span class="eyebrow">My requests · 예약 내역</span>
+      <span class="count" id="passCount"></span>
+    </div>
+    <div id="passList"></div>
+    <a class="promptlink" href="mailto:concierge@example.com?subject=K-Pass%20%E2%80%94%20concierge%20request&amp;body=Hi%2C%20please%20handle%20the%20requests%20saved%20in%20my%20K-Pass%3A%0A%0ARef%3A%20%0ASpot%3A%20%0ADate%20%26%20time%3A%20%0AParty%3A%20%0A" style="margin-top:16px">
+      <span>Send a saved request to the desk by email.</span>
+      <span class="k">Email the desk →</span>
+    </a>
+  </main>
+
+  <footer class="site-foot">
+    <p class="foot-note">Beta prototype — nothing is booked or charged from this screen.<br>베타 프로토타입 — 이 화면에서 실제 예약이나 결제는 이루어지지 않습니다.</p>
+    <div class="foot-links">
+      <button type="button" data-legal="terms">Terms of Use</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" data-legal="privacy">Privacy Policy</button>
+    </div>
+    <p class="foot-meta">K-PASS · SEOUL CONCIERGE · v0.9</p>
+  </footer>
+
+  <div style="height:90px"></div>
+</div>
+
+<nav class="tabbar">
+  <div class="in">
+    <button class="tab on" data-act="tab" data-view="explore"><span class="d"></span>EXPLORE</button>
+    <button class="tab" data-act="tab" data-view="pass"><span class="d"></span>MY PASS</button>
+  </div>
+</nav>
+
+<div id="sheetRoot"></div>
+<div id="legalRoot"></div>
+
+<!-- 홈 화면에 앱으로 추가 안내 -->
+<div class="install" id="installBar" hidden>
+  <span class="ico"><img src="icon-192.png" alt="" width="30" height="30"></span>
+  <span class="txt">
+    <b id="installTitle">Add to Home Screen</b>
+    <span id="installSub">Open the share menu → "Add to Home Screen" to use it like an app.</span>
+  </span>
+  <button class="act" type="button" id="installAct">Install</button>
+  <button class="x" type="button" id="installX" aria-label="Dismiss">×</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ------------------------------------------------------------------ */
+  /* data                                                               */
+  /* ------------------------------------------------------------------ */
+  var CATS = {
+    beauty: { lab:"K-Beauty & Scalp", ko:"K-뷰티 · 두피", line:"var(--ln3)",
+      slots:["10:00","11:30","13:00","15:00","17:00","18:30"] },
+    dining: { lab:"Local Dining", ko:"로컬 다이닝", line:"var(--ln2)",
+      slots:["11:30","12:00","12:30","18:00","19:00","20:00"] },
+    hair:   { lab:"Hair & Nail", ko:"헤어 · 네일", line:"var(--ln4)",
+      slots:["10:00","12:00","14:00","16:00","18:00"] }
+  };
+
+  var SPOTS = [
+    { id:"headspa21", cat:"beauty",
+      en:"Gangnam 21-Step Head Spa", ko:"강남 21단계 헤드스파", area:"Sinnonhyeon", areaKo:"신논현·강남",
+      course:"Camera scalp check → water-jet bed → neck & shoulder finish, all in one room.",
+      courseKo:"두피 카메라 진단 · 워터젯 베드 · 목·어깨 마무리",
+      price:"₩320,000", usd:"$232", dur:"120 min", eng:"Interpreter on call",
+      book:"Naver Booking", blocked:"Naver 계정 + 휴대폰 본인인증 + 네이버페이 결제가 있어야 예약 화면이 열립니다.",
+      detail:"A 2-hour protocol in a single private room: scalp camera, then the water-jet bed, then hands. Popular enough that weekend slots go 2–3 weeks out." },
+    { id:"apgujeongScalp", cat:"beauty",
+      en:"Apgujeong Private-Room Scalp Spa", ko:"압구정 1인실 두피 스파", area:"Apgujeong", areaKo:"압구정",
+      course:"One room, one guest: check, scale, wash, water jet, ampoule, Dyson finish.",
+      courseKo:"두피 스파 50~80분 · 1인 1실",
+      price:"₩75,000–187,500", usd:"$54–136", dur:"50–80 min", eng:"Korean only",
+      book:"Naver Booking", blocked:"네이버 예약 전용 — 한국 번호가 없으면 시간 선택 단계에서 막힙니다.",
+      detail:"A one-room studio in Apgujeong. The 50-minute course is the entry point; the 80-minute adds ampoule and a longer water-jet pass." },
+    { id:"daelimGua", cat:"beauty",
+      en:"Daelim Gold-Plate Gua Sha", ko:"대림 골드 괄사 케어", area:"Daelim", areaKo:"대림",
+      course:"A flat gold plate over oiled skin, one-to-one — a care studio, not a clinic.",
+      courseKo:"골드 괄사 V라인 코스 · 60분",
+      price:"Quote in 2h", usd:"—", dur:"60 min", eng:"Korean only",
+      book:"Phone / DM", blocked:"가격표가 없고 전화·DM으로만 시간을 잡습니다. 한국어 응대만 가능.",
+      detail:"Non-medical facial care with a gold plate and oil, one therapist per guest. Price depends on the course chosen at the door, so the concierge quotes before you pay." },
+    { id:"sukseong", cat:"dining",
+      en:"Sookseong Seafood · Jongno", ko:"숙썽수산 종로본점", area:"Jonggak", areaKo:"종각·종로",
+      course:"Aged sashimi rice bowl (kaisendon) with Asahi draft; booth tables and a tablet menu.",
+      courseKo:"특선카이센동 · 25,000~34,000원",
+      price:"₩25,000–34,000", usd:"$18–25", dur:"60–75 min", eng:"Tablet menu, Korean only",
+      book:"Catchtable / phone", blocked:"캐치테이블 예약은 한국 번호 인증이 필요하고, 메뉴판은 한국어 단일입니다.",
+      detail:"Lunch kaisendon specialist near Jonggak — tuna, white fish and sweet shrimp over rice, with a set of small dishes first. Booths make it easy for two or four." },
+    { id:"mapoMala", cat:"dining",
+      en:"Mapo Mala House · Gasan", ko:"정통마라탕 마포마라회관 가산점", area:"Gasan", areaKo:"가산디지털단지",
+      course:"Mala tang from a self-serve ingredient bar, plus fried pork (kwa bao rou).",
+      courseKo:"마라탕 8,000원~ (100g 2,000원) · 꿔바로우",
+      price:"₩8,000–24,900", usd:"$6–18", dur:"45–60 min", eng:"Korean menu, no English",
+      book:"Walk-in / phone", blocked:"무한리필 훠궈(24,900원)와 단체석은 전화 예약만 받고, 매운맛 단계 설명이 한국어뿐입니다.",
+      detail:"A clean, new mala tang shop in Gasan with no break time. Pick ingredients from the bar, choose spice level 1–3, add kwa bao rou." },
+    { id:"cheongdamBridal", cat:"hair",
+      en:"Cheongdam Bridal Hair & Makeup", ko:"청담 웨딩 헤어·메이크업", area:"Cheongdam", areaKo:"청담",
+      course:"Private room, two artists — bridal, mother-of-the-bride or a profile shoot.",
+      courseKo:"여성 헤어+메이크업 190,000원 · 프라이빗 룸",
+      price:"₩190,000", usd:"$138", dur:"120 min", eng:"Korean only",
+      book:"KakaoTalk / board", blocked:"예약이 카카오톡 채널이나 홈페이지 게시판 글이라 앱으로는 완결되지 않습니다. 06:30 이른 시간대는 전화만.",
+      detail:"A private-room studio where two artists stay with you from the first fitting to the last pin. Price is posted inside a board notice rather than a menu." },
+    { id:"myeongdong1962", cat:"hair",
+      en:"Myeongdong Salon Since 1962", ko:"명동 살롱 (1962년 개업)", area:"Myeongdong", areaKo:"명동",
+      course:"Cut, perm or a 7-step clinic — 30 seats, a Seoul heritage salon.",
+      courseKo:"컷트 30,000 · 여성펌 110,000 · 7단계 크리닉 250,000",
+      price:"₩30,000–250,000", usd:"$22–181", dur:"60–150 min", eng:"Korean only",
+      book:"Naver Booking", blocked:"55년 된 매장인데도 예약 창구가 네이버 예약 하나뿐이고, 외국어 안내가 전혀 없습니다.",
+      detail:"Open since 1962 and listed as Seoul heritage. Cuts, perms and a long clinic menu; walk-ins queue behind Naver bookings." },
+    { id:"apgujeongNail", cat:"hair",
+      en:"Apgujeong Syrup Gel Nails", ko:"압구정 시럽 젤 네일", area:"Apgujeong Rodeo", areaKo:"압구정로데오",
+      course:"Cuticle work first, then sheer syrup colour over your own nail — no extensions.",
+      courseKo:"시럽 젤 원컬러 · 60~90분",
+      price:"Quote in 2h", usd:"—", dur:"60–90 min", eng:"Korean only",
+      book:"Naver Booking", blocked:"네이버 예약 전용. 디자인·연장 여부에 따라 가격이 달라져 채팅 상담이 먼저 필요합니다.",
+      detail:"A small Rodeo studio doing translucent syrup colour on natural nails. Quote depends on the design you pick from their feed." }
+  ];
+
+  var NOTE_CHIPS = [
+    "English-speaking staff please",
+    "Quiet room, please",
+    "No strong scent",
+    "First visit",
+    "Sensitive skin",
+    "Vegetarian / no shellfish"
+  ];
+
+  var FEE_PER = 15;
+  var FEE_PASS = 29;
+  var PASS_DAYS = 7;
+  var PASS_BOOKINGS = 2.4;
+  var FX = 1350;
+  var LABOR_KRW = 15000;
+  var FIXED = 30;
+
+  /* ------------------------------------------------------------------ */
+  /* helpers                                                            */
+  /* ------------------------------------------------------------------ */
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function usd(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
+  function spotById(id){ for (var i=0;i<SPOTS.length;i++) if (SPOTS[i].id === id) return SPOTS[i]; return null; }
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function isoDay(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function parseDay(s){ var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  var WEEK = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+  /* QR-looking code, deterministic from the booking ref */
+  function qrSvg(seed, px){
+    var n = 21, bits = [], h = 2166136261, i, j;
+    var src = String(seed);
+    for (i = 0; i < n * n; i++){
+      var c = src.charCodeAt(i % src.length);
+      h ^= (c + i * 31 + (i % 7) * 17);
+      h = Math.imul(h, 16777619) >>> 0;
+      bits.push(((h >>> (i % 13)) & 3) > 1);
+    }
+    function finder(x, y){
+      if (x < 7 && y < 7) return true;
+      if (x > n - 8 && y < 7) return true;
+      if (x < 7 && y > n - 8) return true;
+      return false;
+    }
+    var rects = "";
+    for (var y = 0; y < n; y++){
+      for (var x = 0; x < n; x++){
+        if (finder(x, y)) continue;
+        if (x < 8 && y < 8) continue;
+        if (x > n - 9 && y < 8) continue;
+        if (x < 8 && y > n - 9) continue;
+        if (bits[y * n + x]) rects += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+      }
+    }
+    function fin(x, y){
+      return '<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="none" stroke="#0F1D2B" stroke-width="1"/>' +
+             '<rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="#0F1D2B"/>';
+    }
+    return '<svg width="' + px + '" height="' + px + '" viewBox="0 0 ' + n + ' ' + n + '" aria-hidden="true">' +
+      '<rect width="' + n + '" height="' + n + '" fill="#F6EFDF"/>' +
+      '<g fill="#0F1D2B">' + rects + '</g>' + fin(0,0) + fin(n-7,0) + fin(0,n-7) + "</svg>";
+  }
+
+  function stampSvg(uid){
+    var id = "arc-" + uid;
+    return '<svg class="stamp" viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+      '<defs><path id="' + id + '" d="M60,60 m-40,0 a40,40 0 1,1 80,0"/></defs>' +
+      '<circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2.5 3.5" opacity=".75"/>' +
+      '<circle cx="60" cy="60" r="45" stroke="currentColor" stroke-width=".9" opacity=".7"/>' +
+      '<text font-size="7.2" letter-spacing="1.8" fill="currentColor" font-family="JetBrains Mono,monospace">' +
+        '<textPath href="#' + id + '" startOffset="50%" text-anchor="middle">SEOUL · NO AUTH · K-PASS</textPath></text>' +
+      '<text x="60" y="57" text-anchor="middle" font-size="11.5" letter-spacing=".6" fill="currentColor" font-family="Bodoni Moda,serif">CONFIRMED</text>' +
+      '<text x="60" y="71" text-anchor="middle" font-size="6" letter-spacing="1.6" fill="currentColor" font-family="JetBrains Mono,monospace">CONCIERGE DESK</text>' +
+      "</svg>";
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* storage                                                            */
+  /* ------------------------------------------------------------------ */
+  var KEY = "kpass_booking_";
+  function loadBookings(){
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (k && k.indexOf(KEY) === 0){
+          try { var b = JSON.parse(localStorage.getItem(k)); if (b && b.id) out.push(b); } catch(e){}
+        }
+      }
+    } catch(e){ return out; }
+    out.sort(function(a,b){ return (b.createdAt || 0) - (a.createdAt || 0); });
+    return out;
+  }
+  function saveBooking(b){
+    try { localStorage.setItem(KEY + b.id, JSON.stringify(b)); } catch(e){}
+  }
+
+  function activePass(list){
+    var now = Date.now();
+    for (var i = 0; i < list.length; i++){
+      var b = list[i];
+      if (b.payMode === "pass" && b.status !== "canceled"){
+        var end = (b.createdAt || 0) + PASS_DAYS * 86400000;
+        if (end > now) return { booking:b, endsAt:end };
+      }
+    }
+    return null;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* app state                                                          */
+  /* ------------------------------------------------------------------ */
+  var state = { view:"explore", cat:"beauty", sheet:null, draft:null };
+  try { var sv = sessionStorage.getItem("kpass_view"); if (sv === "pass" || sv === "explore") state.view = sv; } catch(e){}
+
+  /* ------------------------------------------------------------------ */
+  /* explore                                                            */
+  /* ------------------------------------------------------------------ */
+  function renderCats(){
+    var html = "";
+    Object.keys(CATS).forEach(function(k){
+      var c = CATS[k];
+      html += '<button class="cat' + (state.cat === k ? " on" : "") + '" style="--c:' + c.line + '" data-act="cat" data-cat="' + k + '">' +
+        '<i></i>' + c.lab + ' <em>' + c.ko + '</em></button>';
+    });
+    $("#cats").innerHTML = html;
+  }
+
+  function renderSpots(){
+    var list = SPOTS.filter(function(s){ return s.cat === state.cat; });
+    var c = CATS[state.cat];
+    var html = "";
+    list.forEach(function(s){
+      html += '<article class="ticket" style="--ln:' + c.line + '" data-act="open-spot" data-id="' + s.id + '">' +
+        '<div class="t-body">' +
+          '<div class="t-head">' +
+            '<div><h3 class="t-name">' + esc(s.en) + '</h3><p class="t-ko">' + esc(s.ko) + ' · ' + esc(s.areaKo) + '</p></div>' +
+            '<span class="station">' + esc(s.area) + '</span>' +
+          '</div>' +
+          '<p class="t-course">' + esc(s.course) + '</p>' +
+          '<div class="t-chips">' +
+            '<span class="chip">' + esc(s.dur) + '</span>' +
+            '<span class="chip">' + esc(s.eng) + '</span>' +
+            '<span class="chip warn">' + esc(s.book) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="t-stub">' +
+          '<div class="price">' + esc(s.price) + '<s>' + esc(s.usd) + '</s></div>' +
+          '<div class="fee">CONCIERGE FEE <b>+$15</b><br>NO KOREAN NUMBER</div>' +
+        '</div>' +
+      '</article>';
+    });
+    $("#spots").innerHTML = html;
+    $("#spotCount").textContent = pad(list.length) + " SPOTS";
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* spot detail + booking                                              */
+  /* ------------------------------------------------------------------ */
+  function openSheet(html){
+    $("#sheetRoot").innerHTML = '<div class="sheetwrap"><div class="scrim" data-act="close-sheet"></div>' +
+      '<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>' + html + '</div></div>';
+  }
+  function closeSheet(){
+    $("#sheetRoot").innerHTML = "";
+    state.sheet = null;
+    state.draft = null;
+  }
+
+  function spotDetailHtml(s){
+    var c = CATS[s.cat];
+    return '<div class="sheet-head">' +
+        '<div><h2>' + esc(s.en) + '</h2><div class="ko">' + esc(s.ko) + ' · ' + esc(s.areaKo) + '</div></div>' +
+        '<button class="xbtn" data-act="close-sheet" aria-label="Close">✕</button>' +
+      '</div>' +
+      '<div class="sheetbody">' +
+        '<div class="grid2">' +
+          '<div class="kv"><span>Course · 코스</span><b>' + esc(s.courseKo) + '</b></div>' +
+          '<div class="kv"><span>Time · 소요</span><b>' + esc(s.dur) + '</b></div>' +
+          '<div class="kv"><span>Price · 가격</span><b>' + esc(s.price) + ' <span style="color:var(--muted);font-weight:400">' + esc(s.usd) + '</span></b></div>' +
+          '<div class="kv"><span>English</span><b>' + esc(s.eng) + '</b></div>' +
+        '</div>' +
+        '<p class="prose">' + esc(s.detail) + '</p>' +
+        '<div class="blocked"><b>Why it blocks foreigners</b>' + esc(s.blocked) + '</div>' +
+        '<div class="summary" style="margin-top:14px">' +
+          '<div class="sumrow"><span>Shop price</span><b>' + esc(s.price) + '</b></div>' +
+          '<div class="sumrow"><span>K-Pass concierge fee</span><b>+$15</b></div>' +
+          '<div class="sumrow total"><span>You pay now</span><b>$15 <span style="font-family:Pretendard;font-size:10px;color:var(--muted)">(fee only)</span></b></div>' +
+        '</div>' +
+        '<button class="cta" data-act="book-start" data-id="' + s.id + '">Request this spot' +
+          '<small>' + esc(c.ko) + ' · no account needed</small></button>' +
+      '</div>';
+  }
+
+  function openSpot(id){
+    var s = spotById(id);
+    if (!s) return;
+    state.sheet = "spot";
+    openSheet(spotDetailHtml(s));
+  }
+
+  function draftDefaults(s){
+    var d = { spotId:s.id, step:1, date:null, slot:null, party:2, name:"", contact:"", notes:"", chips:[], pay:"per" };
+    var today = new Date();
+    d.date = isoDay(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1));
+    return d;
+  }
+
+  function dateChipsHtml(){
+    var out = "", base = new Date();
+    for (var i = 0; i < 14; i++){
+      var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+      var iso = isoDay(d);
+      var on = state.draft.date === iso;
+      out += '<button class="date' + (on ? " on" : "") + '" data-act="pick-date" data-date="' + iso + '">' +
+        '<div class="w">' + (i === 0 ? "TODAY" : WEEK[d.getDay()]) + '</div>' +
+        '<div class="d">' + d.getDate() + '</div></button>';
+    }
+    return out;
+  }
+
+  function progressHtml(step){
+    var labels = ["01 WHEN", "02 WHO", "03 FEE"];
+    var h = '<div class="progress">';
+    for (var i = 0; i < 3; i++){
+      h += '<div class="seg' + (step > i + 1 ? " done" : "") + '"><i style="width:' + (step > i + 1 ? 100 : (step === i + 1 ? 42 : 0)) + '%"></i></div>';
+    }
+    h += '<span class="lab">' + labels[Math.min(step - 1, 2)] + '</span></div>';
+    return h;
+  }
+
+  function syncInputs(){
+    var d = state.draft; if (!d) return;
+    var nm = $("#f-name"), ct = $("#f-contact"), nt = $("#f-notes");
+    if (nm) d.name = nm.value;
+    if (ct) d.contact = ct.value;
+    if (nt) d.notes = nt.value;
+  }
+
+  function bookingSheetHtml(){
+    var d = state.draft, s = spotById(d.spotId), c = CATS[s.cat];
+    var head = '<div class="sheet-head">' +
+        '<div><span class="eyebrow">' + (d.step === 4 ? "REQUEST RECEIVED" : "NEW REQUEST · " + c.lab) + '</span>' +
+        '<h2 style="margin-top:6px">' + esc(s.en) + '</h2><div class="ko">' + esc(s.ko) + ' · ' + esc(s.areaKo) + '</div></div>' +
+        '<button class="xbtn" data-act="close-sheet" aria-label="Close">✕</button>' +
+      '</div>';
+
+    if (d.step === 4) return head + doneHtml();
+
+    var body = '<div class="sheetbody">' + progressHtml(d.step);
+
+    if (d.step === 1){
+      body += '<div class="fieldlabel"><span>Date · 날짜</span><span>' + esc(d.date || "") + '</span></div>' +
+        '<div class="dates">' + dateChipsHtml() + '</div>' +
+        '<div class="fieldlabel"><span>Time · 시간</span><span>KST</span></div><div class="slots">';
+      c.slots.forEach(function(t){
+        body += '<button class="slot' + (d.slot === t ? " on" : "") + '" data-act="pick-slot" data-slot="' + t + '">' + t + '</button>';
+      });
+      body += '</div>' +
+        '<div class="fieldlabel"><span>Party · 인원</span></div>' +
+        '<div class="stepper"><button data-act="party" data-d="-1" aria-label="Fewer">−</button><b>' + d.party + '</b><button data-act="party" data-d="1" aria-label="More">+</button></div>' +
+        '<button class="cta" data-act="step" data-to="2"' + (d.date && d.slot ? "" : " disabled") + '>Continue to details<small>' + (d.slot ? esc(d.date + " · " + d.slot + " · " + d.party + " pax") : "Pick a time to continue") + '</small></button>' +
+        '<p class="demo-note">The concierge re-checks the slot with the shop before it is held.</p>';
+    }
+
+    if (d.step === 2){
+      body += '<div class="fieldlabel"><span>Name on the booking</span></div>';
+      body += '<input class="inputfield" id="f-name" placeholder="e.g. Alex Kim" value="' + esc(d.name) + '" autocomplete="name">';
+      body += '<div class="fieldlabel"><span>Email or WhatsApp for the reply</span></div>';
+      body += '<input class="inputfield" id="f-contact" placeholder="name@email.com or +1 555 0100" value="' + esc(d.contact) + '" autocomplete="off">';
+      body += '<div class="fieldlabel"><span>Requests · 요청사항</span><span class="notecount">optional</span></div>';
+      body += '<div class="pickchips">';
+      NOTE_CHIPS.forEach(function(ch){
+        body += '<button class="pick' + (d.chips.indexOf(ch) >= 0 ? " on" : "") + '" data-act="chip" data-chip="' + esc(ch) + '">' + esc(ch) + '</button>';
+      });
+      body += '</div>';
+      body += '<div style="margin-top:9px"><textarea class="inputfield" id="f-notes" placeholder="Anything the shop should know — hair length, allergies, occasion.">' + esc(d.notes) + '</textarea></div>';
+      body += '<p id="formErr" class="former"></p>';
+      body += '<button class="cta" data-act="step" data-to="3">Continue to fee<small>So the concierge can reply</small></button>' +
+        '<button class="cta ghost" data-act="step" data-to="1" style="margin-top:8px">Back to date</button>';
+    }
+
+    if (d.step === 3){
+      var p = activePass(loadBookings());
+      var passEnd = p ? new Date(p.endsAt) : null;
+      body += '<div class="fieldlabel"><span>How to pay the concierge</span><span>USD</span></div>';
+      body += '<button class="paycard' + (d.pay === "per" ? " on" : "") + '" data-act="pick-pay" data-pay="per">' +
+        '<div class="radio"></div><div style="flex:1"><h4>Per request <span>$15</span></h4>' +
+        '<p>One-time holding fee. Refunded as credit if the shop cannot take your slot.</p></div></button>';
+      body += '<button class="paycard' + (d.pay === "pass" ? " on" : "") + '" data-act="pick-pay" data-pay="pass">' +
+        '<div class="radio"></div><div style="flex:1"><h4>7-Day Pass <span>$29</span></h4>' +
+        '<p>' + (p
+          ? 'Active until ' + passEnd.getMonth()+1 + '/' + passEnd.getDate() + ' — no fee on this request.'
+          : 'Unlimited requests for 7 days. Pays off from the 2nd booking.') + '</p></div></button>';
+      var fee = (d.pay === "pass" && !p) ? FEE_PASS : (d.pay === "per" ? FEE_PER : 0);
+      body += '<div class="summary" style="margin-top:12px">' +
+          '<div class="sumrow"><span>' + esc(s.en) + '</span><b>' + esc(s.price) + '</b></div>' +
+          '<div class="sumrow"><span>' + esc(d.date + " · " + d.slot + " · " + d.party + " pax") + '</span><b>' + esc(d.name || "—") + '</b></div>' +
+          '<div class="sumrow"><span>Concierge fee today</span><b>' + (fee ? usd(fee) : "$0") + '</b></div>' +
+          '<div class="sumrow total"><span>Pay at the shop</span><b>' + esc(s.price) + '</b></div>' +
+        '</div>';
+      body += '<button class="cta" data-act="submit">' + (fee ? 'Pay ' + usd(fee) + ' & send request' : 'Send request with my pass') +
+        '<small>Demo checkout — no card is charged</small></button>' +
+        '<button class="cta ghost" data-act="step" data-to="2" style="margin-top:8px">Back to details</button>';
+      body += '<p class="demo-note">Beta: no card is charged here. The concierge confirms the slot, then sends a PayPal payment link. <span class="soon">PayPal checkout — coming soon</span></p>';
+    }
+
+    return head + body + '</div>';
+  }
+
+  function mailtoFor(b){
+    var lines = [
+      "Hi K-Pass,",
+      "",
+      "Please place this request with the shop:",
+      "Ref: " + (b.ref || ""),
+      "Spot: " + (b.spotEn || "") + (b.spotKo ? " (" + b.spotKo + ")" : ""),
+      "Date & time: " + (b.date || "") + " " + (b.slot || "") + " (KST)",
+      "Party: " + (b.party || ""),
+      "Name: " + (b.name || ""),
+      "Reply to: " + (b.contact || ""),
+      b.notes ? "Notes: " + b.notes : "",
+      "",
+      "I understand the concierge fee is confirmed before I pay."
+    ];
+    var body = lines.filter(function(l){ return l !== ""; }).join("\n");
+    return "mailto:concierge@example.com?subject=" + encodeURIComponent("K-Pass request " + (b.ref || "") + " — " + (b.spotEn || "")) + "&amp;body=" + encodeURIComponent(body);
+  }
+
+  function doneHtml(){
+    var d = state.draft, b = d.doneBooking, s = spotById(b.spotId);
+    var when = b.date + " · " + b.slot;
+    var payLine = b.payMode === "pass" && b.fee === 0 ? "PASS ACTIVE" : "FEE " + usd(b.fee);
+    return '<div class="done-head">' +
+        '<div class="tick"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>' +
+        '<h2>Request sent to the desk</h2>' +
+        '<p>예약 요청이 접수됐습니다. 컨시어지가 매장에 전화해 시간을 잡고,<br>보통 2시간 안에(KST) 회신드립니다.</p>' +
+      '</div>' +
+      '<div class="passticket">' +
+        '<div class="pt-top"><div><h3>K-PASS</h3><div class="ko">' + esc(s.en) + '<br>' + esc(s.ko) + '</div></div><div class="ref">' + esc(b.ref) + '</div></div>' +
+        '<div class="pt-mid"><div class="pt-qr">' + qrSvg(b.ref, 84) + '</div>' +
+          '<div class="pt-info"><div class="spot">' + esc(b.area || s.areaKo || "") + '</div>' +
+          '<div class="when">' + esc(when) + '</div>' +
+          '<div class="party">' + b.party + ' PAX</div>' +
+          '<div class="party">' + esc(payLine) + '</div></div></div>' +
+        '<div class="pt-bottom"><span>CONCIERGE CHECKING</span><span>' + esc(b.date) + '</span></div>' +
+      '</div>' +
+      '<button class="cta" data-act="go-pass">Open My Pass<small>Check status · cancel</small></button>' +
+      '<button class="cta ghost" data-act="close-sheet" style="margin-top:8px">Keep browsing</button>' +
+      '<a class="promptlink" style="margin-top:14px" href="' + mailtoFor(b) + '">' +
+        '<span>Email this request to the desk</span><span class="k">Send email →</span></a>' +
+      '<p class="demo-note">This is a prototype. Nothing was sent to a shop and no money moved. <span class="soon">PayPal checkout — coming soon</span></p>';
+  }
+
+  function renderBookingSheet(){
+    openSheet(bookingSheetHtml());
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* booking creation                                                   */
+  /* ------------------------------------------------------------------ */
+  function makeRef(){
+    var d = new Date();
+    var stamp = String(d.getFullYear()).slice(2) + pad(d.getMonth()+1) + pad(d.getDate());
+    var chars = "ACDEFGHJKLMNPQRSTUVWXYZ23456789", out = "";
+    for (var i = 0; i < 4; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+    return "KP-" + stamp + "-" + out;
+  }
+
+  function submitBooking(){
+    var d = state.draft, s = spotById(d.spotId);
+    var p = activePass(loadBookings());
+    var fee = d.pay === "per" ? FEE_PER : (p ? 0 : FEE_PASS);
+    var b = {
+      id: "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      ref: makeRef(),
+      spotId: s.id, spotEn: s.en, spotKo: s.ko, area: s.areaKo, cat: s.cat, priceLabel: s.price,
+      date: d.date, slot: d.slot, party: d.party,
+      name: (d.name || "").trim(), contact: (d.contact || "").trim(),
+      chips: d.chips.slice(), notes: (d.notes || "").trim(),
+      payMode: d.pay, fee: fee, status: "checking",
+      createdAt: Date.now(), updatedAt: Date.now()
+    };
+    saveBooking(b);
+    d.doneBooking = b;
+    d.step = 4;
+    renderBookingSheet();
+    renderPass();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* my pass                                                            */
+  /* ------------------------------------------------------------------ */
+  function renderPass(){
+    var list = loadBookings();
+    var p = activePass(list);
+    var fees = 0, live = 0;
+    list.forEach(function(b){ if (b.status !== "canceled") live++; });
+    list.forEach(function(b){ if (b.status !== "canceled") fees += (b.fee || 0); });
+
+    var html = '<div class="row"><div><h2>MY PASS</h2><div class="ko" style="font-size:10px;color:rgba(244,235,214,.6);margin-top:5px;letter-spacing:.06em">서울 도착 전에 미리 잡아두는 예약</div></div>' +
+      '<div class="stampmark" style="border:1px solid rgba(244,235,214,.35);border-radius:6px;padding:5px 8px;font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:.16em;color:#EFD9A9">' + (p ? "PASS ACTIVE" : "PAY PER REQUEST") + '</div></div>' +
+      '<div class="nums">' +
+        '<div class="num"><b>' + pad(live) + '</b><span>Live requests</span></div>' +
+        '<div class="num"><b>' + usd(fees) + '</b><span>Fees paid</span></div>' +
+        '<div class="num"><b>' + (p ? Math.max(0, Math.ceil((p.endsAt - Date.now()) / 86400000)) + "d" : "—") + '</b><span>Pass left</span></div>' +
+      '</div>' +
+      (p ? '<div class="active-pass"><span class="dot"></span>7-Day Pass · until ' + (new Date(p.endsAt).getMonth()+1) + '/' + new Date(p.endsAt).getDate() + ' — new requests carry no fee.</div>' : '');
+    $("#balanceCard").innerHTML = html;
+
+    $("#passCount").textContent = pad(list.length) + " REQUESTS";
+
+    if (!list.length){
+      $("#passList").innerHTML = '<div class="empty">' +
+        '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M4 8.5V6.2c0-.7.5-1.2 1.2-1.2h13.6c.7 0 1.2.5 1.2 1.2v2.3a1.8 1.8 0 0 0 0 3.6v2.3c0 .7-.5 1.2-1.2 1.2H5.2c-.7 0-1.2-.5-1.2-1.2v-2.3a1.8 1.8 0 0 0 0-3.6Z"/>' +
+          '<path d="M14 5v14" stroke-dasharray="1.5 2"/></svg>' +
+        '<h3>No passes yet</h3><p>Pick a spot in Explore and send your first request.<br>내역은 이 기기에 저장되고, 앱을 다시 열어도 남아 있습니다.</p></div>';
+      return;
+    }
+
+    var out = "";
+    list.forEach(function(b){
+      var s = spotById(b.spotId) || { cat:"beauty" };
+      var line = CATS[s.cat] ? CATS[s.cat].line : "var(--ln3)";
+      out += '<div class="bookrow" role="button" tabindex="0" data-act="open-booking" data-id="' + b.id + '">' +
+        '<span class="rail" style="background:' + line + '"></span>' +
+        '<div class="mid"><div class="ref">' + esc(b.ref) + '</div>' +
+        '<h4>' + esc(b.spotEn) + '</h4>' +
+        '<div class="when">' + esc(b.date + " · " + b.slot + " · " + b.party + " pax") + '</div></div>' +
+        '<span class="pill ' + b.status + '">' + statusLabel(b.status) + '</span></div>';
+    });
+    $("#passList").innerHTML = out;
+  }
+
+  function statusLabel(s){
+    if (s === "confirmed") return "CONFIRMED";
+    if (s === "canceled") return "CANCELED";
+    return "CHECKING";
+  }
+
+  function bookingDetailHtml(b){
+    var s = spotById(b.spotId) || { en:b.spotEn, ko:b.spotKo, price:b.priceLabel, areaKo:b.area };
+    var feeLine = b.fee ? usd(b.fee) : "$0 (pass)";
+    var chips = (b.chips || []).map(function(c){ return esc(c); }).join(" · ");
+    var html = '<div class="sheet-head">' +
+        '<div><span class="eyebrow">' + esc(statusLabel(b.status)) + ' · ' + esc(b.ref) + '</span>' +
+        '<h2 style="margin-top:6px;font-size:18px">' + esc(b.spotEn) + '</h2>' +
+        '<div class="ko">' + esc(b.spotKo || "") + ' · ' + esc(b.date + " " + b.slot) + '</div></div>' +
+        '<button class="xbtn" data-act="close-sheet" aria-label="Close">✕</button></div>' +
+      '<div class="sheetbody">' +
+        '<div class="passticket">' +
+          '<div class="pt-top"><div><h3>K-PASS</h3><div class="ko">' + esc(b.spotEn) + '</div></div>' +
+            '<div class="ref">' + esc(b.ref) + '</div></div>' +
+          '<div class="pt-mid"><div class="pt-qr">' + qrSvg(b.ref, 84) + '</div>' +
+            '<div class="pt-info"><div class="spot">' + esc(b.area || "") + '</div>' +
+              '<div class="when">' + esc(b.date + " · " + b.slot) + '</div>' +
+              '<div class="party">' + b.party + ' PAX</div></div></div>' +
+          '<div class="pt-bottom"><span>' + esc(statusLabel(b.status)) + '</span><span>' + feeLine + '</span></div>' +
+          (b.status === "confirmed" ? stampSvg(b.id) : "") +
+        '</div>' +
+        '<div style="margin-top:14px">' +
+          '<div class="detailrow"><span>Name</span><b>' + esc(b.name || "—") + '</b></div>' +
+          '<div class="detailrow"><span>Contact</span><b>' + esc(b.contact || "—") + '</b></div>' +
+          '<div class="detailrow"><span>Shop price</span><b>' + esc(b.priceLabel || s.price || "—") + '</b></div>' +
+          '<div class="detailrow"><span>Fee paid</span><b>' + feeLine + '</b></div>' +
+          (chips ? '<div class="detailrow"><span>Requests</span><b>' + chips + '</b></div>' : '') +
+          (b.notes ? '<div class="detailrow"><span>Note</span><b>' + esc(b.notes) + '</b></div>' : '') +
+          '<div class="detailrow"><span>Desk note</span><b>' + esc(b.deskNote || (b.status === "canceled" ? "You canceled this request." : "We are calling the shop now.")) + '</b></div>' +
+        '</div>';
+
+    if (b.status === "checking"){
+      html += '<div class="demo-actions"><button data-act="sim-confirm" data-id="' + b.id + '">Simulate the shop saying yes</button></div>';
+    }
+    if (b.status !== "canceled"){
+      html += '<div class="cancelbox" id="cancelBox" data-id="' + b.id + '">' +
+        '<p><b style="color:var(--ink)">Cancel this request?</b><br>요청을 취소하면 수수료는 데모 크레딧으로 돌려드립니다.</p>' +
+        '<div class="btns"><button data-act="cancel-ask">Cancel request</button>' +
+        '<button class="danger hidden" data-act="cancel-yes">Yes, cancel</button></div></div>';
+    }
+    html += '<a class="cta ghost" style="margin-top:10px" href="' + mailtoFor(b) + '">Email this request to the desk</a>';
+    html += '<p class="demo-note">Prototype record — saved on this device only. <span class="soon">PayPal checkout — coming soon</span></p></div>';
+    return html;
+  }
+
+  function openBooking(id){
+    var list = loadBookings();
+    for (var i = 0; i < list.length; i++){
+      if (list[i].id === id){
+        state.sheet = "booking";
+        openSheet(bookingDetailHtml(list[i]));
+        return;
+      }
+    }
+  }
+
+  function updateBooking(id, patch){
+    var list = loadBookings();
+    for (var i = 0; i < list.length; i++){
+      if (list[i].id === id){
+        for (var k in patch) if (Object.prototype.hasOwnProperty.call(patch, k)) list[i][k] = patch[k];
+        list[i].updatedAt = Date.now();
+        saveBooking(list[i]);
+        return list[i];
+      }
+    }
+    return null;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* legal                                                              */
+  /* ------------------------------------------------------------------ */
+  var LEGAL = {
+    terms: {
+      title: "Terms of Use",
+      ko: "이용약관",
+      body:
+        '<p>K-Pass is a <b>free beta web app</b> for booking a spot in Seoul without a Korean phone number. A concierge contacts the shop in Korean and holds the time. This build is a prototype shown before launch.</p>' +
+        '<h4>1. What this build does</h4><ul>' +
+        '<li>Shows curated spots, their prices, and why each one blocks foreign bookings.</li>' +
+        '<li>Lets you draft a request: date, time, party size, name, contact.</li>' +
+        '<li>Keeps those drafts in your own browser only. Nothing is sent to a shop from this screen.</li></ul>' +
+        '<h4>2. No booking yet</h4>' +
+        '<p>This beta does not place bookings and takes no payment. When the live service opens, every request is confirmed by the concierge by email before any money moves.</p>' +
+        '<h4>3. Planned fees</h4>' +
+        '<p>$15 per request, or a $29 seven-day pass. The shop price is paid at the shop. Nothing is charged during the beta.</p>' +
+        '<h4>4. Prices and information</h4>' +
+        '<p>Prices, durations and booking channels were read from each shop own listing and can change. Treat them as a guide until the desk confirms the slot.</p>' +
+        '<h4>5. Fair use</h4>' +
+        '<p>Do not request bookings you do not intend to keep, and do not copy or resell this app.</p>' +
+        '<h4>6. Liability</h4>' +
+        '<p>Beta software can fail and saved drafts can be lost. Keep anything important elsewhere. The service is provided as is, as far as the law allows.</p>' +
+        '<h4>7. Contact</h4>' +
+        '<p>concierge@example.com — a placeholder address for the beta.</p>' +
+        '<p><b>한국어 요약</b> — K-Pass는 베타 버전입니다. 이 화면에서는 실제 예약·결제가 이루어지지 않고, 만든 요청은 내 브라우저에만 저장됩니다.</p>' +
+        '<div class="meta">Effective 2026-12-09 · version 0.9 (beta)</div>'
+    },
+    privacy: {
+      title: "Privacy Policy",
+      ko: "개인정보처리방침",
+      body:
+        '<p>This beta has no accounts and no server of its own. Everything you type stays in this browser.</p>' +
+        '<h4>1. On your device</h4><ul>' +
+        '<li><b>Requests</b> — spot, date, time, party size, the name and contact you type, and notes. Stored in localStorage under <span class="mono">kpass_booking_*</span>.</li>' +
+        '<li><b>Last tab</b> — sessionStorage, cleared when the tab closes.</li>' +
+        '<li><b>Install banner choice</b> — so it is not shown again for 14 days.</li></ul>' +
+        '<h4>2. Not collected</h4>' +
+        '<p>No account, no phone number, no card details, no analytics or advertising scripts, no tracking pixels.</p>' +
+        '<h4>3. Email you send yourself</h4>' +
+        '<p>The email buttons open your own mail app with a prefilled draft. Nothing is sent unless you press send, and the beta address is a placeholder.</p>' +
+        '<h4>4. Keeping and deleting</h4>' +
+        '<p>Clearing this site data in your browser erases everything at once. You can also cancel a request in My Pass.</p>' +
+        '<h4>5. Third parties</h4>' +
+        '<p>Fonts load from CDNs (jsDelivr, Google Fonts), which see your IP address when the page opens. PayPal payment will be added later and is not connected now.</p>' +
+        '<h4>6. Contact</h4>' +
+        '<p>concierge@example.com — a placeholder address for the beta.</p>' +
+        '<p><b>한국어 요약</b> — 입력한 예약 정보는 이 브라우저(localStorage)에만 저장되고 서버로 전송되지 않습니다.</p>' +
+        '<div class="meta">Effective 2026-12-09 · version 0.9 (beta)</div>'
+    }
+  };
+
+  function openLegal(kind){
+    var doc = LEGAL[kind] || LEGAL.terms;
+    $("#legalRoot").innerHTML = '<div class="sheetwrap"><div class="scrim" data-act="close-legal"></div>' +
+      '<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>' +
+      '<div class="sheet-head"><div><span class="eyebrow">K-PASS</span>' +
+      '<h2 style="margin-top:6px;font-size:19px">' + doc.title + '</h2><div class="ko">' + doc.ko + '</div></div>' +
+      '<button class="xbtn" data-act="close-legal" aria-label="Close">✕</button></div>' +
+      '<div class="sheetbody legal-body">' + doc.body + '</div></div></div>';
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* view switching                                                     */
+  /* ------------------------------------------------------------------ */
+  function setView(v){
+    state.view = v;
+    try { sessionStorage.setItem("kpass_view", v); } catch(e){}
+    $("#view-explore").classList.toggle("hidden", v !== "explore");
+    $("#view-pass").classList.toggle("hidden", v !== "pass");
+    $$(".tab").forEach(function(t){ t.classList.toggle("on", t.getAttribute("data-view") === v); });
+    if (v === "pass") renderPass();
+    window.scrollTo(0, 0);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* events                                                             */
+  /* ------------------------------------------------------------------ */
+  document.addEventListener("click", function(ev){
+    var el = ev.target.closest("[data-act]");
+    if (!el) return;
+    var act = el.getAttribute("data-act");
+
+    if (act === "tab"){ setView(el.getAttribute("data-view")); return; }
+    if (act === "cat"){ state.cat = el.getAttribute("data-cat"); renderCats(); renderSpots(); return; }
+    if (act === "open-spot"){ openSpot(el.getAttribute("data-id")); return; }
+    if (act === "close-sheet"){ closeSheet(); return; }
+    if (act === "close-legal"){ $("#legalRoot").innerHTML = ""; return; }
+
+    if (act === "book-start"){
+      var s = spotById(el.getAttribute("data-id"));
+      if (!s) return;
+      state.draft = draftDefaults(s);
+      renderBookingSheet();
+      return;
+    }
+    if (act === "pick-date"){ syncInputs(); state.draft.date = el.getAttribute("data-date"); renderBookingSheet(); return; }
+    if (act === "pick-slot"){ syncInputs(); state.draft.slot = el.getAttribute("data-slot"); renderBookingSheet(); return; }
+    if (act === "party"){
+      syncInputs();
+      var delta = +el.getAttribute("data-d");
+      state.draft.party = Math.max(1, Math.min(6, state.draft.party + delta));
+      renderBookingSheet();
+      return;
+    }
+    if (act === "step"){
+      syncInputs();
+      var to = +el.getAttribute("data-to");
+      if (to === 3){
+        var miss = [];
+        if (!state.draft.name.trim()) miss.push("name");
+        if (!state.draft.contact.trim()) miss.push("a contact");
+        if (miss.length){
+          var err = $("#formErr");
+          if (err) err.textContent = "Please add your " + miss.join(" and ") + " so the concierge can reply.";
+          if (!state.draft.name.trim()){ var nm2 = $("#f-name"); if (nm2) nm2.focus(); }
+          else { var ct2 = $("#f-contact"); if (ct2) ct2.focus(); }
+          return;
+        }
+      }
+      state.draft.step = to;
+      renderBookingSheet();
+      return;
+    }
+    if (act === "chip"){
+      syncInputs();
+      var ch = el.getAttribute("data-chip");
+      var i = state.draft.chips.indexOf(ch);
+      if (i >= 0) state.draft.chips.splice(i, 1); else state.draft.chips.push(ch);
+      renderBookingSheet();
+      return;
+    }
+    if (act === "pick-pay"){ syncInputs(); state.draft.pay = el.getAttribute("data-pay"); renderBookingSheet(); return; }
+    if (act === "submit"){ syncInputs(); submitBooking(); return; }
+    if (act === "go-pass"){ closeSheet(); setView("pass"); return; }
+    if (act === "open-booking"){ openBooking(el.getAttribute("data-id")); return; }
+
+    if (act === "sim-confirm"){
+      var id = el.getAttribute("data-id");
+      var b = updateBooking(id, { status:"confirmed", deskNote:"Shop said yes — arrive 10 minutes early, English-speaking staff requested." });
+      if (b){ openSheet(bookingDetailHtml(b)); renderPass(); }
+      return;
+    }
+    if (act === "cancel-ask"){
+      var box = el.closest(".cancelbox");
+      if (box){
+        var btns = box.querySelector(".btns");
+        if (btns) btns.innerHTML = '<button data-act="cancel-no">Keep it</button><button class="danger" data-act="cancel-yes">Yes, cancel</button>';
+      }
+      return;
+    }
+    if (act === "cancel-no"){
+      var box3 = el.closest(".cancelbox");
+      if (box3) openBooking(box3.getAttribute("data-id"));
+      return;
+    }
+    if (act === "cancel-yes"){
+      var box2 = el.closest(".cancelbox");
+      var bid = box2 ? box2.getAttribute("data-id") : null;
+      if (bid){
+        var nb = updateBooking(bid, { status:"canceled", deskNote:"Canceled by you · fee returned as demo credit." });
+        if (nb){ openSheet(bookingDetailHtml(nb)); renderPass(); }
+      }
+      return;
+    }
+  });
+
+  document.addEventListener("input", function(ev){
+    var t = ev.target;
+    if (t && t.id === "f-notes"){
+      var c = t.value.length ? t.value.length + " chars" : "optional";
+      var lab = t.closest(".sheetbody");
+      var nc = lab ? lab.querySelector(".notecount") : null;
+      if (nc) nc.textContent = c;
+    }
+  });
+
+  document.addEventListener("change", function(ev){
+    var t = ev.target;
+    if (!t) return;
+    if (t.id === "f-name" || t.id === "f-contact"){
+      syncInputs();
+      var err = $("#formErr");
+      if (err && state.draft.name.trim() && state.draft.contact.trim()) err.textContent = "";
+    }
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* init                                                               */
+  /* ------------------------------------------------------------------ */
+  $$("[data-legal]").forEach(function(b){
+    b.addEventListener("click", function(){ openLegal(b.getAttribute("data-legal")); });
+  });
+
+  renderCats();
+  renderSpots();
+  renderPass();
+  setView(state.view);
+})();
+</script>
+
+<script>
+/* 공개 웹앱: 서비스워커 등록 + "홈 화면에 앱으로 추가" 안내 */
+(function () {
+  'use strict';
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+
+  var bar = document.getElementById('installBar');
+  if (!bar) return;
+
+  var KEY = 'kpass_install_hidden_at';
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isMobile = isIOS || /Android|Mobile|Silk|Kindle/.test(ua);
+  var isStandalone = false;
+  try {
+    isStandalone = (!!window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  } catch (e) {}
+
+  var titleEl = document.getElementById('installTitle');
+  var subEl = document.getElementById('installSub');
+  var actBtn = document.getElementById('installAct');
+  var deferred = null;
+
+  function recentlyHidden() {
+    try {
+      var v = localStorage.getItem(KEY);
+      return !!v && (Date.now() - Number(v)) < 14 * 86400000;
+    } catch (e) { return false; }
+  }
+  function hide(remember) {
+    bar.hidden = true;
+    if (remember) { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
+  }
+  function show(mode) {
+    if (isStandalone || recentlyHidden()) return;
+    if (mode === 'prompt') {
+      titleEl.textContent = 'Install K-Pass';
+      subEl.textContent = 'Add it to your home screen and open it full screen, like an app.';
+      actBtn.hidden = false;
+      actBtn.textContent = 'Install';
+    } else if (mode === 'ios') {
+      titleEl.textContent = 'Add to Home Screen';
+      subEl.textContent = 'Tap the share button, then "Add to Home Screen" to keep it like an app.';
+      actBtn.hidden = true;
+    } else {
+      titleEl.textContent = 'Add to Home Screen';
+      subEl.textContent = 'Open the browser menu (⋮) and choose "Install app" or "Add to Home Screen".';
+      actBtn.hidden = true;
+    }
+    bar.hidden = false;
+  }
+
+  actBtn.addEventListener('click', function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function (choice) {
+      if (choice && choice.outcome === 'accepted') hide(true);
+      deferred = null;
+    }, function () { deferred = null; });
+  });
+  document.getElementById('installX').addEventListener('click', function () { hide(true); });
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    show('prompt');
+  });
+  window.addEventListener('appinstalled', function () { hide(true); });
+
+  window.setTimeout(function () {
+    if (!bar.hidden || deferred) return;
+    if (isIOS) show('ios');
+    else if (isMobile) show('manual');
+  }, 2200);
+})();
+</script>
+</body>
+</html>
